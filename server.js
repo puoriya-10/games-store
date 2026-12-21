@@ -34,7 +34,7 @@ function safeName(value) {
 }
 function appIdFrom(filename) {
   return path.basename(filename, path.extname(filename)).toLowerCase()
-    .normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "game";
+    .normalize("NFC").replace(/[^\\p{L}\\p{N}]+/gu, "-").replace(/^-|-$/g, "").slice(0, 60) || "game";
 }
 async function rubika(method, body = {}) {
   const response = await fetch(API + "/" + method, {
@@ -176,7 +176,6 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, {
         "content-type": item.filename.toLowerCase().endsWith(".apk") ? "application/vnd.android.package-archive" : "text/html; charset=utf-8",
         "content-disposition": "attachment; filename*=UTF-8''" + encodeURIComponent(item.filename),
-        "content-length": String(item.size || ""),
         "x-content-type-options": "nosniff",
         "cache-control": "no-store"
       });
