@@ -1,22 +1,39 @@
 # Games Store
 
-A Persian-friendly store for APK and HTML downloads.
+Persian game download catalog with APK/HTML uploads and automatic version replacement.
 
-## Files
-- `public/index.html`: storefront.
-- `server.js`: Node.js server, app listing, downloads, and protected upload endpoint.
-- `package.json`: start command.
+## Run
+- Node.js 20+
+- Set `ADMIN_KEY` to a long secret value.
+- Optional: `MAX_UPLOAD_BYTES` (defaults to 1 GiB).
+- Optional: `DATA_DIR` (defaults to ./data).
+- Start with `npm start`.
 
-## Run on a Node.js host
-1. Use Node.js 18 or newer.
-2. Set `ADMIN_KEY` as a private environment variable on the host. Never commit it.
-3. Start with `npm start`.
-4. The host must provide persistent disk storage for the `data/` folder.
+## Upload API
+Send the file as the raw HTTP request body:
 
-## Upload endpoint
-Send the file bytes to `POST /api/upload?name=example.apk` with header `Authorization: Bearer YOUR_ADMIN_KEY`. Only `.apk`, `.html`, and `.htm` are accepted; maximum size is 150 MB.
+```http
+POST /api/upload
+Authorization: Bearer YOUR_ADMIN_KEY
+X-App-Id: unique-game-id
+X-App-Name: Display name
+X-File-Name: game.apk
+Content-Type: application/octet-stream
 
-## Important
-GitHub stores the source code; it does not run this Node.js server. A separate Node.js hosting service is required for the live store and its API. GitHub Pages alone cannot run `server.js`.
+<raw file bytes>
+```
 
-The `/rubika-webhook` route is intentionally a placeholder. Automatic ingestion of files sent to the Rubika bot is **not configured yet**. Before enabling it, the Rubika update format, file download method, and webhook requirements must be verified against current official documentation. Keep the bot token private and store it only as a host environment variable after integration is implemented.
+Only `.apk`, `.html`, and `.htm` are accepted. Uploads are limited to 1 GiB by default.
+When a new upload uses the same `X-App-Id`, the server publishes the new file first, updates the catalog, and then removes the previous version for that same game. Other games are not affected.
+
+## Important storage note
+The current server stores files on its local filesystem. A host with an ephemeral filesystem can erase uploaded files when the service restarts or redeploys. Use a persistent disk or connect object storage (for example, Cloudflare R2) before relying on it for permanent downloads.
+
+## Rubika integration
+The upload endpoint is ready to receive a file after a trusted bot integration downloads it from Rubika. This repository does not yet contain a verified Rubika webhook/file-download adapter. Never put the Rubika bot token or ADMIN_KEY in this public repository; configure them as private environment variables on the host.
+
+## Routes
+- `GET /api/health`
+- `GET /api/apps`
+- `POST /api/upload` (admin key required)
+- `GET /download/:id`
