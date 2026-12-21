@@ -34,7 +34,7 @@ function safeName(value) {
 }
 function appIdFrom(filename) {
   return path.basename(filename, path.extname(filename)).toLowerCase()
-    .normalize("NFC").replace(/[^\\p{L}\\p{N}]+/gu, "-").replace(/^-|-$/g, "").slice(0, 60) || "game";
+    .normalize("NFC").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "").slice(0, 60) || "game";
 }
 async function rubika(method, body = {}) {
   const response = await fetch(API + "/" + method, {
