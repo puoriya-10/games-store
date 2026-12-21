@@ -1,17 +1,23 @@
 # Games Store
 
-Persian game download catalog with APK/HTML uploads and automatic version replacement.
+Persian game download catalog with APK/HTML uploads and automatic version replacement. File binaries and catalog metadata are stored in Cloudflare R2, not on the host's temporary disk.
+
+## Required environment variables
+- `R2_ACCOUNT_ID`
+- `R2_ACCESS_KEY_ID`
+- `R2_SECRET_ACCESS_KEY`
+- `R2_BUCKET`
+- `ADMIN_KEY` (long private secret)
+- `MAX_STORAGE_BYTES` (defaults to 1 GiB)
+- `MAX_UPLOAD_BYTES` (defaults to 1 GiB)
+
+Never commit R2 credentials, bot tokens, or ADMIN_KEY to this public repository.
 
 ## Run
-- Node.js 20+
-- Set `ADMIN_KEY` to a long secret value.
-- Optional: `MAX_UPLOAD_BYTES` (defaults to 1 GiB).
-- Optional: `DATA_DIR` (defaults to ./data).
-- Start with `npm start`.
+Node.js 20+; run `npm start`.
 
 ## Upload API
-Send the file as the raw HTTP request body:
-
+Send raw file bytes:
 ```http
 POST /api/upload
 Authorization: Bearer YOUR_ADMIN_KEY
@@ -22,18 +28,13 @@ Content-Type: application/octet-stream
 
 <raw file bytes>
 ```
-
-Only `.apk`, `.html`, and `.htm` are accepted. Uploads are limited to 1 GiB by default.
-When a new upload uses the same `X-App-Id`, the server publishes the new file first, updates the catalog, and then removes the previous version for that same game. Other games are not affected.
-
-## Important storage note
-The current server stores files on its local filesystem. A host with an ephemeral filesystem can erase uploaded files when the service restarts or redeploys. Use a persistent disk or connect object storage (for example, Cloudflare R2) before relying on it for permanent downloads.
-
-## Rubika integration
-The upload endpoint is ready to receive a file after a trusted bot integration downloads it from Rubika. This repository does not yet contain a verified Rubika webhook/file-download adapter. Never put the Rubika bot token or ADMIN_KEY in this public repository; configure them as private environment variables on the host.
+Only APK, HTML and HTM are accepted. Each upload is limited to 1 GiB and the total active catalog is capped at 1 GiB by default. When an upload has the same X-App-Id, the server stores the new version and updates the catalog before deleting the previous version. Other apps remain untouched.
 
 ## Routes
 - `GET /api/health`
 - `GET /api/apps`
-- `POST /api/upload` (admin key required)
+- `POST /api/upload` (ADMIN_KEY required)
 - `GET /download/:id`
+
+## Rubika
+The upload endpoint is ready for a trusted Rubika adapter to send downloaded file bytes. A verified Rubika webhook/file-download adapter has not yet been added.
