@@ -1,32 +1,33 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Games Store</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101522;color:#f4f6fb;font-family:Tahoma,Arial,sans-serif}
-header{padding:34px 18px;text-align:center;background:linear-gradient(135deg,#202d52,#172033)}
-h1{margin:0 0 10px;font-size:32px}.sub{color:#c3cce0}
-main{max-width:950px;margin:28px auto;padding:0 16px}.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-input{flex:1;min-width:190px;padding:12px;border:1px solid #35415a;border-radius:10px;background:#1a2335;color:white}
-button,.download{border:0;border-radius:10px;padding:11px 16px;background:#647cf6;color:white;font-weight:bold;text-decoration:none;cursor:pointer}
-#status{color:#aebbd4;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.card{background:#1a2335;border:1px solid #2d3951;border-radius:15px;padding:18px}.card h3{margin:0 0 8px;overflow-wrap:anywhere}.meta{color:#aebbd4;font-size:13px;margin:8px 0 15px}
-.empty{padding:30px;text-align:center;color:#aebbd4;background:#1a2335;border-radius:14px}
-footer{text-align:center;color:#8390aa;padding:30px}
+*{box-sizing:border-box}body{margin:0;background:#10131c;color:#f5f7ff;font-family:Tahoma,Arial,sans-serif}
+header{padding:42px 20px;text-align:center;background:linear-gradient(135deg,#242d55,#151a2c)}
+h1{margin:0 0 10px;font-size:32px}.muted{color:#aeb8d2}.wrap{max-width:900px;margin:28px auto;padding:0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.item{background:#1b2131;border:1px solid #303a54;border-radius:16px;padding:18px}
+.item h2{font-size:18px;margin:0 0 10px}.meta{font-size:12px;color:#aeb8d2;margin-bottom:16px}
+a.btn{display:inline-block;background:#6579ff;color:white;text-decoration:none;padding:10px 16px;border-radius:10px}
+.empty{text-align:center;padding:35px;background:#1b2131;border-radius:16px;color:#aeb8d2}
 </style></head>
 <body>
-<header><h1>🎮 Games Store</h1><div class="sub">دانلود بازی‌ها و برنامه‌های منتشرشده</div></header>
-<main><div class="tools"><input id="search" placeholder="جستجوی فایل..." aria-label="جستجو"><button id="refresh">بروزرسانی</button></div>
-<div id="status">در حال دریافت فهرست فایل‌ها...</div><section id="apps" class="grid"></section></main>
-<footer>Games Store</footer>
+<header><h1>🎮 Games Store</h1><div class="muted">دانلود بازی‌ها و برنامه‌ها</div></header>
+<main class="wrap"><div id="status" class="muted">در حال دریافت فهرست...</div><section id="apps" class="grid"></section></main>
 <script>
-const list=document.querySelector('#apps'),statusEl=document.querySelector('#status'),search=document.querySelector('#search');
-let items=[];
-function render(){const q=search.value.trim().toLowerCase();const shown=items.filter(x=>(x.name||'').toLowerCase().includes(q));
- list.innerHTML='';if(!shown.length){list.innerHTML='<div class="empty">هنوز فایلی برای نمایش وجود ندارد.</div>';return;}
- for(const item of shown){const card=document.createElement('article');card.className='card';const h=document.createElement('h3');h.textContent=item.name||'بدون نام';const meta=document.createElement('div');meta.className='meta';meta.textContent=(item.type||'FILE').toUpperCase()+' · '+(item.sizeLabel||'');const a=document.createElement('a');a.className='download';a.textContent='دانلود';a.href=item.url;a.rel='noopener';card.append(h,meta,a);list.append(card);}
-}
-async function load(){statusEl.textContent='در حال دریافت...';try{const r=await fetch('/api/apps');if(!r.ok)throw Error('API '+r.status);const data=await r.json();items=Array.isArray(data.apps)?data.apps:[];statusEl.textContent=items.length+' فایل موجود است.';render();}catch(e){statusEl.textContent='فهرست فایل‌ها فعلاً در دسترس نیست. پس از راه‌اندازی سرور دوباره تلاش کنید.';list.innerHTML='<div class="empty">اتصال به سرور برقرار نشد.</div>';}}
-document.querySelector('#refresh').addEventListener('click',load);search.addEventListener('input',render);load();
+const apps=document.getElementById("apps"),status=document.getElementById("status");
+function sizeText(n){return n<1048576?(n/1024).toFixed(0)+" KB":(n/1048576).toFixed(1)+" MB";}
+async function load(){try{
+const response=await fetch("/api/apps");if(!response.ok)throw Error();const list=await response.json();
+status.textContent=list.length?"تعداد فایل‌ها: "+list.length:"";
+if(!list.length){apps.innerHTML='<div class="empty">هنوز فایلی منتشر نشده است.</div>';return;}
+apps.replaceChildren(...list.map(app=>{const card=document.createElement("article");card.className="item";
+const title=document.createElement("h2");title.textContent=app.name;
+const meta=document.createElement("div");meta.className="meta";meta.textContent=(app.filename||"")+" · "+sizeText(app.size||0);
+const link=document.createElement("a");link.className="btn";link.href=app.downloadUrl;link.textContent="دانلود";
+card.append(title,meta,link);return card;}));
+}catch{status.textContent="فعلاً دریافت فهرست ممکن نیست. کمی بعد دوباره تلاش کنید.";}}
+load();
 </script></body></html>
