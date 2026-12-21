@@ -1,40 +1,46 @@
 # Games Store
 
-Persian game download catalog with APK/HTML uploads and automatic version replacement. File binaries and catalog metadata are stored in Cloudflare R2, not on the host's temporary disk.
+A Persian APK/HTML catalog. Game files stay on Rubika; only file IDs and catalog metadata are saved in this GitHub repository. The website streams downloads through the server using Rubika's `getFile` method.
 
-## Required environment variables
-- `R2_ACCOUNT_ID`
-- `R2_ACCESS_KEY_ID`
-- `R2_SECRET_ACCESS_KEY`
-- `R2_BUCKET`
-- `ADMIN_KEY` (long private secret)
-- `MAX_STORAGE_BYTES` (defaults to 1 GiB)
-- `MAX_UPLOAD_BYTES` (defaults to 1 GiB)
+## Required secret environment variables
 
-Never commit R2 credentials, bot tokens, or ADMIN_KEY to this public repository.
+- `RUBIKA_BOT_TOKEN`: private bot token
+- `RUBIKA_ADMIN_USER_ID`: your Rubika user ID; only this sender may publish files
+- `WEBHOOK_SECRET`: a long random secret used in the webhook URL
+- `GITHUB_TOKEN`: fine-grained GitHub token with Contents: Read and write access to this repository
+- `GITHUB_REPOSITORY`: defaults to `puoriya-10/games-store`
+- `GITHUB_BRANCH`: defaults to `main`
+- `MAX_FILE_BYTES`: defaults to 50 MiB, matching the documented Rubika Bot API general-file limit
 
-## Run
-Node.js 20+; run `npm start`.
+Never put bot tokens, GitHub tokens, or webhook secrets in source code, the public repository, or chat messages. Add them only as private host environment secrets.
 
-## Upload API
-Send raw file bytes:
-```http
-POST /api/upload
-Authorization: Bearer YOUR_ADMIN_KEY
-X-App-Id: unique-game-id
-X-App-Name: Display name
-X-File-Name: game.apk
-Content-Type: application/octet-stream
+## How it works
 
-<raw file bytes>
-```
-Only APK, HTML and HTM are accepted. Each upload is limited to 1 GiB and the total active catalog is capped at 1 GiB by default. When an upload has the same X-App-Id, the server stores the new version and updates the catalog before deleting the previous version. Other apps remain untouched.
+1. Send an APK or HTML file to the bot in a private chat.
+2. The bot accepts files only from `RUBIKA_ADMIN_USER_ID`.
+3. The server stores the Rubika `file_id` and metadata in `catalog.json` in GitHub.
+4. The website lists the catalog from `GET /api/apps`.
+5. A visitor downloads from `/download/:appId`; the server asks Rubika for a fresh `download_url` using `getFile` and streams the file. The binary itself is not copied to GitHub or the host.
+
+A new file with the same base filename replaces the previous catalog entry. Different games remain listed.
+
+## Rubika webhook
+
+Set the bot's `ReceiveUpdate` endpoint to:
+
+`https://YOUR-HOST/rubika/webhook/YOUR_WEBHOOK_SECRET`
+
+Use Rubika Bot API `updateBotEndpoints` with `type: "ReceiveUpdate"` and the URL above. The host must provide a public HTTPS URL.
 
 ## Routes
+
 - `GET /api/health`
 - `GET /api/apps`
-- `POST /api/upload` (ADMIN_KEY required)
-- `GET /download/:id`
+- `POST /rubika/webhook/:secret` (Rubika webhook)
+- `GET /download/:appId`
 
-## Rubika
-The upload endpoint is ready for a trusted Rubika adapter to send downloaded file bytes. A verified Rubika webhook/file-download adapter has not yet been added.
+## Important
+
+- GitHub stores only the catalog, not game binaries.
+- Rubika's Bot API documents general files up to 50 MB. This project does not promise unlimited storage or unlimited downloads.
+- A running public HTTPS host is still required for the website and webhook. GitHub repository hosting alone does not run this Node.js server.
