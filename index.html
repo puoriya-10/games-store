@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101522">
+<title>Games Store | فروشگاه بازی</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1220;--panel:#171f32;--line:#2a3650;--muted:#aab6cf;--accent:#7c8cff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#293765 0,transparent 55%),var(--bg);color:#f5f7ff;font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{padding:54px 18px 38px;text-align:center;border-bottom:1px solid #26314a}
+.logo{font-size:42px}h1{font-size:clamp(28px,5vw,42px);margin:12px 0}.sub{color:var(--muted);font-size:15px}
+main{width:min(1050px,100%);margin:34px auto;padding:0 18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+h2{font-size:20px;margin:0}.count{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:linear-gradient(150deg,#1b2740,#151c2d);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 12px 30px #0002}
+.fileicon{width:48px;height:48px;border-radius:14px;background:#303d68;display:grid;place-items:center;font-size:25px;margin-bottom:15px}
+.card h3{font-size:17px;margin:0 0 9px;overflow-wrap:anywhere}.meta{font-size:12px;color:var(--muted);margin-bottom:17px}
+.btn{display:block;text-align:center;background:var(--accent);color:#101522;text-decoration:none;font-weight:bold;padding:11px 14px;border-radius:11px}
+.empty,.error{grid-column:1/-1;text-align:center;padding:38px 20px;background:var(--panel);border:1px dashed var(--line);border-radius:18px;color:var(--muted);line-height:2}
+footer{text-align:center;color:#8491ad;font-size:12px;padding:34px 16px}
+</style>
+</head>
+<body>
+<header><div class="logo">🎮</div><h1>Games Store</h1><div class="sub">فروشگاه دانلود بازی‌ها و برنامه‌ها</div></header>
+<main>
+<div class="top"><h2>📦 فایل‌های منتشرشده</h2><span class="count" id="count">در حال بارگذاری…</span></div>
+<section class="grid" id="apps"><div class="empty">داریم فهرست بازی‌ها رو می‌گیریم…</div></section>
+</main>
+<footer>Games Store · ساخته‌شده برای دوست‌داران بازی</footer>
+<script>
+const grid=document.getElementById('apps'),count=document.getElementById('count');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function size(n){n=Number(n)||0;return n>=1048576?(n/1048576).toFixed(1)+' مگابایت':n>=1024?Math.round(n/1024)+' کیلوبایت':'—'}
+async function load(){
+ try{
+  const res=await fetch('./catalog.json',{cache:'no-store'});
+  if(!res.ok)throw Error('catalog');
+  const data=await res.json(),items=Array.isArray(data)?data:(data.apps||[]);
+  count.textContent=items.length+' فایل';
+  if(!items.length){grid.innerHTML='<div class="empty">هنوز بازی‌ای منتشر نشده است.<br>به‌زودی فایل‌های جدید اینجا قرار می‌گیرند.</div>';return}
+  grid.innerHTML=items.map(x=>{
+   const name=esc(x.name||x.filename||'فایل بدون نام'),filename=esc(x.filename||''),url=x.downloadUrl||x.url||'';
+   return '<article class="card"><div class="fileicon">'+(String(x.filename||'').toLowerCase().endsWith('.html')?'🌐':'📱')+'</div><h3>'+name+'</h3><div class="meta">'+filename+' · '+size(x.size)+'</div>'+(url?'<a class="btn" href="'+esc(url)+'" target="_blank" rel="noopener">دانلود فایل</a>':'<span class="meta">لینک دانلود هنوز ثبت نشده</span>')+'</article>';
+  }).join('');
+ }catch(e){count.textContent='';grid.innerHTML='<div class="error">فعلاً فهرست در دسترس نیست.<br>لطفاً کمی بعد دوباره امتحان کن.</div>'}
+}
+load();
+</script>
+</body>
+</html>
