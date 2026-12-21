@@ -2,8 +2,12 @@
   "name": "games-store",
   "version": "1.0.0",
   "private": true,
-  "description": "Games Store website and API",
-  "main": "server.js",
-  "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=18" }
+  "description": "Games Store web server",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
 }
