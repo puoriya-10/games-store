@@ -2,12 +2,16 @@
   "name": "games-store",
   "version": "1.0.0",
   "private": true,
-  "description": "Games Store web server",
+  "description": "Games Store web server with Cloudflare R2 storage",
   "type": "module",
   "scripts": {
     "start": "node server.js"
   },
   "engines": {
     "node": ">=20"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.950.0",
+    "@aws-sdk/lib-storage": "^3.950.0"
   }
 }
