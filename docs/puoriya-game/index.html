@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>بزرگراه، دریفت و تیونینگ | PUORIYA AI 3.4.4</title>
+<title>بزرگراه، دریفت و تیونینگ | PUORIYA AI 3.4.5</title>
 
 <meta name="claude:search" content="Top-down driving game now in 3D: dodge traffic on a highway, drift in an arena, tune and repair cars in a garage. Chase camera with real 3D cars, trees and a perspective road. Similar to Traffic Racer or arcade racing games. Persian interface.">
 <script>/**
@@ -16177,7 +16177,7 @@ function show(v){if((v==='menu'||v==='name')&&!save.tut&&!save.set.lcSet&&!save.
       +hd('📊 نمایش')+tb('🎨 کوررنگی (تقویت رنگ‌ها)','cb',on(s.cb))+tb('🗺️ نقشهٔ کوچک خطوط','mm',on(s.mm))+tb('📱 فرمان با شتاب‌سنج (گوشی)','accel',on(s.accel))+`<div class="card"><div class="inf"><b>حساسیت شتاب‌سنج</b><input type="range" min="0" max="100" value="${Math.round((s.accS??.6)*100)}" data-s="accS" style="width:100%"></div></div>`+tb('⚡ حالت سبک (برای گوشی‌های ضعیف)','lowq',on(s.lowq))+tb('🎄 حال‌وهوای زمستانی (برف و گلوله)','xmas',on(s.xmas))+tb('🚗 نمای کابین (داشبورد و فرمان)','cockpit',on(s.cockpit))+tb('🎓 آموزش تعاملی (در بزرگراه)','tutOn',on(s.tutOn))+tb('☀️ تم روشن (منوها)','lt',on(s.lt))+tb('واحد سرعت','unit',s.unit?'مایل':'کیلومتر')+tb('نمایش FPS','fps',on(s.fps))+tb('نوار چلنج','hudch',on(s.hudch))+tb('📊 آمار زنده','tele',on(s.tele))+tb('🎬 مخفی‌کردن HUD','nohud',on(s.nohud))
       +hd('⚔️ گیم‌پلی')+sl('درصد دریچه هوا','thr')+tb('🔥 حالت سخت (سکه ×۱٫۵)','hard',on(s.hard))+tb('🛡️ حالت تمرین (بدون تصادف، سکه ×۰٫۳)','prac',on(s.prac))+tb('🎯 کمک‌هدف موشک','aim',on(s.aim))+tb('⏳ اسلوموشن ردشدن خطرناک','slo',on(s.slo))+tb('👻 روح بهترین دور','ghost',on(s.ghost))
       +hd('🤖 دستیار')+row('دستیار هوشمند','<button class="btn" data-a="bot">🤖 باز کردن PUORIYA AI</button>')+hd('👤 حساب')+row('☁️ ذخیرهٔ ابری',cloudLbl())+row('📦 مخزن آپدیت: '+(localStorage.getItem('cc_upd')?'✅ وصل':'ثبت نشده'),'<button class="btn alt" data-a="updurl">'+(localStorage.getItem('cc_upd')?'تغییر':'➕ افزودن مخزن')+'</button>')+row(srvUrl()?'🌐 سرور: '+esc(srvUrl())+' '+(srvSt==='ok'?'✅':srvSt==='err'?'⚠️':'…'):'🌐 سرور: ثبت نشده',srvUrl()?'<button class="btn alt" data-a="srv">تغییر</button><button class="btn dr" data-a="srvdel">حذف</button>':'<button class="btn" data-a="srv">➕ افزودن سرور</button>')+row('اسم بازیکن: '+esc(save.name||'-'),`<button class="btn alt" data-a="sname">تغییر</button>`)+row('🎂 تاریخ تولد: '+bdText(),save.bday?'<span style="opacity:.7">🔒 قفل شده</span>':`<button class="btn alt" data-a="bdset">ثبت</button>`)+tb('زبان / Language','lang',lcName())
-      +hd('🔄 آپدیت آنلاین GitHub')+row('بررسی نسخهٔ منتشرشده','<button class="btn alt" data-a="ghupdate">🔄 بررسی الآن</button>')+row('نسخهٔ منتشرشده','<b>3.4.4</b>')+row('وضعیت آپدیت خودکار','<b style="color:#55d69a">روشن · بدون تأیید</b>')+hd('ℹ️ نسخه و بیشتر')+(isP()?row('آپدیت اجباری برای همه','<button class="btn dr" data-a="fupd">ارسال (O)</button>'):'')+row('آخرین نسخه',`<button class="btn alt" data-a="home">باز کردن لینک</button>`)+row('نسخه بازی: '+BUILD+' | سرور: '+updInfo.srv,'<button class="btn alt" data-a="upd">بررسی آپدیت</button>')
+      +hd('🔄 آپدیت آنلاین GitHub')+row('بررسی نسخهٔ منتشرشده','<button class="btn alt" data-a="ghupdate">🔄 بررسی الآن</button>')+row('نسخهٔ منتشرشده','<b>3.4.5</b>')+row('وضعیت آپدیت خودکار','<b style="color:#55d69a">روشن · بدون تأیید</b>')+hd('ℹ️ نسخه و بیشتر')+(isP()?row('آپدیت اجباری برای همه','<button class="btn dr" data-a="fupd">ارسال (O)</button>'):'')+row('آخرین نسخه',`<button class="btn alt" data-a="home">باز کردن لینک</button>`)+row('نسخه بازی: '+BUILD+' | سرور: '+updInfo.srv,'<button class="btn alt" data-a="upd">بررسی آپدیت</button>')
       +`<button class="btn alt" data-a="set2">تنظیمات بیشتر (۵۰ گزینه)</button><button class="btn dr" data-a="rs">ریست کامل بازی</button><button class="btn alt" data-a="menu">بازگشت</button></div>`;
   }else if(v==='set2'){
     h=`<div class="panel"><h1>تنظیمات بیشتر</h1><p style="font-size:.8em">${NS.length} گزینه؛ همه ذخیره می‌شوند.</p>`;let lg='';
@@ -17777,7 +17777,7 @@ try{localStorage.removeItem('gptkey');localStorage.removeItem('cc_mods')}catch(e
 */
 (function () {
   'use strict';
-  var CURRENT_VERSION = '3.4.4';
+  var CURRENT_VERSION = '3.4.5';
   var CHECK_INTERVAL_MS = 60 * 1000;
   var MANIFEST_PATH = './version.json';
   var checking = false;
