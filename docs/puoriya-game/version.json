@@ -1,6 +1,6 @@
 {
-  "version": "3.4.0",
+  "version": "3.4.1",
   "updatedAt": "2027-01-01",
-  "notes": "راه‌اندازی بررسی خودکار نسخه از GitHub Pages",
+  "notes": "افزوده‌شدن گزینه بررسی دستی آپدیت GitHub در تنظیمات؛ بهبود پیام بررسی نسخه آنلاین.",
   "minimumSupportedVersion": "3.4.0"
 }
