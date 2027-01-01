@@ -44,3 +44,22 @@ Use Rubika Bot API `updateBotEndpoints` with `type: "ReceiveUpdate"` and the URL
 - GitHub stores only the catalog, not game binaries.
 - Rubika's Bot API documents general files up to 50 MB. This project does not promise unlimited storage or unlimited downloads.
 - A running public HTTPS host is still required for the website and webhook. GitHub repository hosting alone does not run this Node.js server.
+
+
+## PUORIYA shared game chat
+
+The game uses one public shared chat room. Messages are stored in `chat.json` in this GitHub repository; the browser never receives the GitHub token.
+
+### Backend routes
+
+- `GET /api/chat?limit=100` — read recent public messages
+- `POST /api/chat` — publish a message (name, text, clientId)
+- `OPTIONS /api/chat` — CORS preflight
+
+The room is public: messages and display names are readable by anyone who can access this public repository. The backend uses the existing server-side `GITHUB_TOKEN` secret to update `chat.json`; never place that token in the game HTML.
+
+### Hosting requirement
+
+GitHub Pages only serves static files and does not execute `server.js`. The Node.js server must be running on an HTTPS host with the existing environment secrets. In the game, open Chat → Configure chat server and enter that host's base URL (for example, `https://your-node-host.example`, without `/api/chat`).
+
+The API applies a basic per-IP rate limit and keeps the latest 500 messages in `chat.json`. Each chat send creates a commit in this repository.
