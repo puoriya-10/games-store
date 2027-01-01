@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>بزرگراه، دریفت و تیونینگ | PUORIYA AI 3.4.1</title>
+<title>بزرگراه، دریفت و تیونینگ | PUORIYA AI 3.4.2</title>
 
 <meta name="claude:search" content="Top-down driving game now in 3D: dodge traffic on a highway, drift in an arena, tune and repair cars in a garage. Chase camera with real 3D cars, trees and a perspective road. Similar to Traffic Racer or arcade racing games. Persian interface.">
 <script>/**
@@ -16184,7 +16184,7 @@ function show(v){if((v==='menu'||v==='name')&&!save.tut&&!save.set.lcSet&&!save.
       +hd('📊 نمایش')+tb('🎨 کوررنگی (تقویت رنگ‌ها)','cb',on(s.cb))+tb('🗺️ نقشهٔ کوچک خطوط','mm',on(s.mm))+tb('📱 فرمان با شتاب‌سنج (گوشی)','accel',on(s.accel))+`<div class="card"><div class="inf"><b>حساسیت شتاب‌سنج</b><input type="range" min="0" max="100" value="${Math.round((s.accS??.6)*100)}" data-s="accS" style="width:100%"></div></div>`+tb('⚡ حالت سبک (برای گوشی‌های ضعیف)','lowq',on(s.lowq))+tb('🎄 حال‌وهوای زمستانی (برف و گلوله)','xmas',on(s.xmas))+tb('🚗 نمای کابین (داشبورد و فرمان)','cockpit',on(s.cockpit))+tb('🎓 آموزش تعاملی (در بزرگراه)','tutOn',on(s.tutOn))+tb('☀️ تم روشن (منوها)','lt',on(s.lt))+tb('واحد سرعت','unit',s.unit?'مایل':'کیلومتر')+tb('نمایش FPS','fps',on(s.fps))+tb('نوار چلنج','hudch',on(s.hudch))+tb('📊 آمار زنده','tele',on(s.tele))+tb('🎬 مخفی‌کردن HUD','nohud',on(s.nohud))
       +hd('⚔️ گیم‌پلی')+sl('درصد دریچه هوا','thr')+tb('🔥 حالت سخت (سکه ×۱٫۵)','hard',on(s.hard))+tb('🛡️ حالت تمرین (بدون تصادف، سکه ×۰٫۳)','prac',on(s.prac))+tb('🎯 کمک‌هدف موشک','aim',on(s.aim))+tb('⏳ اسلوموشن ردشدن خطرناک','slo',on(s.slo))+tb('👻 روح بهترین دور','ghost',on(s.ghost))
       +hd('🤖 دستیار')+row('دستیار هوشمند','<button class="btn" data-a="bot">🤖 باز کردن PUORIYA AI</button>')+hd('👤 حساب')+row('☁️ ذخیرهٔ ابری',cloudLbl())+row('📦 مخزن آپدیت: '+(localStorage.getItem('cc_upd')?'✅ وصل':'ثبت نشده'),'<button class="btn alt" data-a="updurl">'+(localStorage.getItem('cc_upd')?'تغییر':'➕ افزودن مخزن')+'</button>')+row(srvUrl()?'🌐 سرور: '+esc(srvUrl())+' '+(srvSt==='ok'?'✅':srvSt==='err'?'⚠️':'…'):'🌐 سرور: ثبت نشده',srvUrl()?'<button class="btn alt" data-a="srv">تغییر</button><button class="btn dr" data-a="srvdel">حذف</button>':'<button class="btn" data-a="srv">➕ افزودن سرور</button>')+row('اسم بازیکن: '+esc(save.name||'-'),`<button class="btn alt" data-a="sname">تغییر</button>`)+row('🎂 تاریخ تولد: '+bdText(),save.bday?'<span style="opacity:.7">🔒 قفل شده</span>':`<button class="btn alt" data-a="bdset">ثبت</button>`)+tb('زبان / Language','lang',lcName())
-      +hd('🔄 آپدیت آنلاین GitHub')+row('بررسی نسخهٔ منتشرشده','<button class="btn alt" data-a="ghupdate">🔄 بررسی الآن</button>')+row('نسخهٔ منتشرشده','<b>3.4.1</b>')+hd('ℹ️ نسخه و بیشتر')+(isP()?row('آپدیت اجباری برای همه','<button class="btn dr" data-a="fupd">ارسال (O)</button>'):'')+row('آخرین نسخه',`<button class="btn alt" data-a="home">باز کردن لینک</button>`)+row('نسخه بازی: '+BUILD+' | سرور: '+updInfo.srv,'<button class="btn alt" data-a="upd">بررسی آپدیت</button>')
+      +hd('🔄 آپدیت آنلاین GitHub')+row('بررسی نسخهٔ منتشرشده','<button class="btn alt" data-a="ghupdate">🔄 بررسی الآن</button>')+row('نسخهٔ منتشرشده','<b>3.4.2</b>')+row('وضعیت آپدیت خودکار','<b style="color:#55d69a">روشن · بدون تأیید</b>')+hd('ℹ️ نسخه و بیشتر')+(isP()?row('آپدیت اجباری برای همه','<button class="btn dr" data-a="fupd">ارسال (O)</button>'):'')+row('آخرین نسخه',`<button class="btn alt" data-a="home">باز کردن لینک</button>`)+row('نسخه بازی: '+BUILD+' | سرور: '+updInfo.srv,'<button class="btn alt" data-a="upd">بررسی آپدیت</button>')
       +`<button class="btn alt" data-a="set2">تنظیمات بیشتر (۵۰ گزینه)</button><button class="btn dr" data-a="rs">ریست کامل بازی</button><button class="btn alt" data-a="menu">بازگشت</button></div>`;
   }else if(v==='set2'){
     h=`<div class="panel"><h1>تنظیمات بیشتر</h1><p style="font-size:.8em">${NS.length} گزینه؛ همه ذخیره می‌شوند.</p>`;let lg='';
@@ -17778,18 +17778,19 @@ try{localStorage.removeItem('gptkey');localStorage.removeItem('cc_mods')}catch(e
 })();</script>
 
 <script id="puoriya-github-auto-updater">
-/* PUORIYA GitHub Pages updater
-   Deploy this file as docs/puoriya-game/index.html beside version.json.
-   It checks the public manifest automatically; it never embeds a GitHub token.
+/* PUORIYA automatic GitHub Pages updater.
+   A newer manifest version causes a cache-busted page reload without asking.
+   Game progress is kept in the game's existing localStorage save.
 */
 (function () {
   'use strict';
-  var CURRENT_VERSION = '3.4.1';
+  var CURRENT_VERSION = '3.4.2';
   var CHECK_INTERVAL_MS = 5 * 60 * 1000;
   var MANIFEST_PATH = './version.json';
-  var dismissedVersion = '';
   var checking = false;
+  var updating = false;
   var panel = null;
+  var ATTEMPT_KEY = 'puoriya_auto_update_attempt';
 
   function versionParts(value) {
     return String(value || '0').split(/[.+-]/).slice(0, 3).map(function (part) {
@@ -17805,47 +17806,60 @@ try{localStorage.removeItem('gptkey');localStorage.removeItem('cc_mods')}catch(e
     }
     return false;
   }
-  function makePanel() {
-    if (panel) return panel;
-    panel = document.createElement('section');
-    panel.id = 'puoriya-update-notice';
-    panel.dir = 'rtl';
-    panel.setAttribute('role', 'status');
-    panel.style.cssText = 'position:fixed;z-index:2147483000;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:560px;margin:auto;padding:14px 16px;border:1px solid #63b6ff66;border-radius:17px;background:linear-gradient(145deg,#142d49,#101b2b);box-shadow:0 12px 36px #0009;color:#f7fbff;font:14px/1.8 Tahoma,Arial,sans-serif;display:none;';
-    panel.innerHTML = '<div style="font-weight:800;font-size:15px;margin-bottom:5px">🚀 نسخه جدید PUORIYA AI آماده است</div>' +
-      '<div id="puoriya-update-detail" style="color:#d3e5f7;margin-bottom:10px">نسخه جدید آماده دریافت است.</div>' +
-      '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-      '<button id="puoriya-update-now" type="button" style="border:0;border-radius:10px;background:#72c7ff;color:#071827;font-weight:800;padding:9px 14px;cursor:pointer">به‌روزرسانی الآن</button>' +
-      '<button id="puoriya-update-later" type="button" style="border:1px solid #ffffff44;border-radius:10px;background:#ffffff12;color:#fff;padding:9px 14px;cursor:pointer">بعداً</button>' +
-      '</div>';
-    document.body.appendChild(panel);
-    panel.querySelector('#puoriya-update-later').addEventListener('click', function () {
-      dismissedVersion = panel.getAttribute('data-version') || '';
-      panel.style.display = 'none';
-    });
-    panel.querySelector('#puoriya-update-now').addEventListener('click', function () {
-      var target = panel.getAttribute('data-version') || 'latest';
-      try { localStorage.setItem('puoriya_last_update_target', target); } catch (_) {}
+  function showStatus(message) {
+    if (typeof toast === 'function') {
+      try { toast(message); return; } catch (_) {}
+    }
+    if (!panel) {
+      panel = document.createElement('div');
+      panel.id = 'puoriya-auto-update-status';
+      panel.dir = 'rtl';
+      panel.style.cssText = 'position:fixed;z-index:2147483647;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:520px;margin:auto;padding:13px 16px;border:1px solid #63b6ff66;border-radius:14px;background:#142d49;color:#fff;box-shadow:0 12px 36px #0009;font:14px/1.8 Tahoma,Arial,sans-serif;text-align:center';
+      document.body.appendChild(panel);
+    }
+    panel.textContent = message;
+    panel.style.display = 'block';
+  }
+  function clearUpdateQueryIfApplied() {
+    try {
+      var params = new URL(window.location.href);
+      var target = params.searchParams.get('puoriya-update');
+      if (target && !isNewer(target, CURRENT_VERSION)) {
+        sessionStorage.removeItem(ATTEMPT_KEY);
+        params.searchParams.delete('puoriya-update');
+        params.searchParams.delete('_');
+        window.history.replaceState(null, document.title, params.pathname + params.search + params.hash);
+      }
+    } catch (_) {}
+  }
+  function redirectToFreshGame(version) {
+    if (updating) return;
+    var target = String(version || 'latest');
+    try {
+      var attempted = sessionStorage.getItem(ATTEMPT_KEY) || '';
+      if (attempted === target) {
+        showStatus('نسخه تازه پیدا شد، اما مرورگر هنوز فایل قبلی را می‌بیند. یک بار صفحه را دستی تازه کن.');
+        return;
+      }
+      sessionStorage.setItem(ATTEMPT_KEY, target);
+    } catch (_) {}
+    updating = true;
+    try {
+      if (typeof persist === 'function') persist();
+    } catch (_) {}
+    showStatus('نسخه جدید پیدا شد؛ بازی در حال به‌روزرسانی خودکار است…');
+    window.setTimeout(function () {
       var url = new URL(window.location.href);
       url.searchParams.set('puoriya-update', target);
       url.searchParams.set('_', String(Date.now()));
       window.location.replace(url.toString());
-    });
-    return panel;
-  }
-  function showUpdate(info) {
-    var p = makePanel();
-    var version = String(info.version || 'نسخه جدید');
-    if (dismissedVersion === version) return;
-    p.setAttribute('data-version', version);
-    var detail = p.querySelector('#puoriya-update-detail');
-    detail.textContent = 'نسخه فعلی: ' + CURRENT_VERSION + ' — نسخه تازه: ' + version +
-      (info.notes ? ' | ' + String(info.notes).slice(0, 180) : '') +
-      '. برای دریافت، دکمه به‌روزرسانی را بزن.';
-    p.style.display = 'block';
+    }, 1100);
   }
   async function checkUpdate(manual) {
-    if (checking || location.protocol === 'file:') { if (manual && typeof toast === 'function') toast('بررسی آپدیت در دسترس نیست؛ اتصال اینترنت را بررسی کن.'); return; }
+    if (checking || updating || location.protocol === 'file:') {
+      if (manual && typeof toast === 'function') toast('بررسی آپدیت آنلاین در این حالت در دسترس نیست.');
+      return;
+    }
     checking = true;
     try {
       var url = new URL(MANIFEST_PATH, window.location.href);
@@ -17853,34 +17867,36 @@ try{localStorage.removeItem('gptkey');localStorage.removeItem('cc_mods')}catch(e
       var response = await fetch(url.toString(), {
         method: 'GET',
         cache: 'no-store',
-        headers: { 'Accept': 'application/json' }
+        headers: { 'Accept': 'application/json', 'Cache-Control': 'no-cache' }
       });
       if (!response.ok) throw new Error('Manifest HTTP ' + response.status);
       var info = await response.json();
       if (!info || typeof info.version !== 'string') throw new Error('Invalid update manifest');
-      if (isNewer(info.version, CURRENT_VERSION)) showUpdate(info);
-      else if (manual && typeof toast === 'function') toast('✅ بازی به‌روز است؛ نسخه فعلی ' + CURRENT_VERSION);
+      if (isNewer(info.version, CURRENT_VERSION)) {
+        redirectToFreshGame(info.version);
+      } else if (manual && typeof toast === 'function') {
+        toast('✅ بازی به‌روز است؛ نسخه ' + CURRENT_VERSION);
+      }
     } catch (error) {
-      // Offline, local preview, or unpublished manifest: keep the game playable silently.
       console.debug('[PUORIYA updater] update check unavailable:', error && error.message ? error.message : error);
-      if (manual && typeof toast === 'function') toast('⚠️ بررسی نسخه ناموفق بود؛ اینترنت یا GitHub Pages را بررسی کن.');
+      if (manual && typeof toast === 'function') toast('⚠️ بررسی نسخه ناموفق بود؛ اتصال اینترنت یا GitHub Pages را بررسی کن.');
     } finally {
       checking = false;
     }
   }
 
+  clearUpdateQueryIfApplied();
   window.PUORIYA_GITHUB_UPDATE_CHECK = function () { checkUpdate(true); };
-
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { checkUpdate(); }, { once: true });
+    document.addEventListener('DOMContentLoaded', function () { checkUpdate(false); }, { once: true });
   } else {
-    checkUpdate();
+    checkUpdate(false);
   }
-  window.addEventListener('focus', checkUpdate);
+  window.addEventListener('focus', function () { checkUpdate(false); });
   document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'visible') checkUpdate();
+    if (document.visibilityState === 'visible') checkUpdate(false);
   });
-  window.setInterval(checkUpdate, CHECK_INTERVAL_MS);
+  window.setInterval(function () { checkUpdate(false); }, CHECK_INTERVAL_MS);
 })();
 </script>
 
