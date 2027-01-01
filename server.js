@@ -21,11 +21,24 @@ if (!BOT_TOKEN || !ADMIN_USER_ID || !GITHUB_TOKEN || !WEBHOOK_SECRET) {
 
 const API = "https://botapi.rubika.ir/v3/" + BOT_TOKEN;
 const CATALOG_PATH = "catalog.json";
+const CHAT_PATH = "chat.json";
+let chatCache = null;
+let chatCacheAt = 0;
+let chatSha = null;
+let chatLock = Promise.resolve();
+const chatRate = new Map();
 let catalogCache = null;
 let catalogSha = null;
 let catalogLock = Promise.resolve();
 
+function addApiCors(res) {
+  res.setHeader("access-control-allow-origin", "*");
+  res.setHeader("access-control-allow-methods", "GET, POST, OPTIONS");
+  res.setHeader("access-control-allow-headers", "Content-Type");
+  res.setHeader("access-control-max-age", "600");
+}
 function json(res, status, data) {
+  addApiCors(res);
   res.writeHead(status, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" });
   res.end(JSON.stringify(data));
 }
@@ -97,6 +110,69 @@ async function updateCatalog(entry) {
 async function reply(chatId, text) {
   return rubika("sendMessage", { chat_id: chatId, text });
 }
+
+function chatContentsPath() {
+  const encodedRepo = GITHUB_REPOSITORY.split("/").map(encodeURIComponent).join("/");
+  return "/repos/" + encodedRepo + "/contents/" + CHAT_PATH;
+}
+async function readChatMessages(force = false) {
+  if (!force && chatCache && Date.now() - chatCacheAt < 1500) return chatCache;
+  try {
+    const data = await githubRequest("GET", chatContentsPath() + "?ref=" + encodeURIComponent(GITHUB_BRANCH));
+    chatSha = data.sha;
+    const parsed = JSON.parse(Buffer.from(String(data.content || "").replace(/\n/g, ""), "base64").toString("utf8"));
+    chatCache = Array.isArray(parsed) ? parsed : [];
+  } catch (error) {
+    if (!String(error.message).includes("404")) throw error;
+    chatSha = null;
+    chatCache = [];
+  }
+  chatCacheAt = Date.now();
+  return chatCache;
+}
+async function writeChatMessages(items) {
+  const payload = {
+    message: "Update PUORIYA shared game chat",
+    content: Buffer.from(JSON.stringify(items, null, 2)).toString("base64"),
+    branch: GITHUB_BRANCH,
+    ...(chatSha ? { sha: chatSha } : {})
+  };
+  const saved = await githubRequest("PUT", chatContentsPath(), payload);
+  chatSha = saved.content.sha;
+  chatCache = items;
+  chatCacheAt = Date.now();
+}
+async function appendChatMessage(message) {
+  const operation = chatLock.then(async () => {
+    const current = await readChatMessages(true);
+    current.push(message);
+    if (current.length > 500) current.splice(0, current.length - 500);
+    await writeChatMessages(current);
+  });
+  chatLock = operation.catch(() => {});
+  return operation;
+}
+function chatRateAllowed(ip) {
+  const now = Date.now();
+  const current = chatRate.get(ip);
+  if (!current || now - current.startedAt >= 60000) {
+    chatRate.set(ip, { startedAt: now, count: 1 });
+    return true;
+  }
+  current.count += 1;
+  return current.count <= 12;
+}
+async function readJsonBody(req, maxBytes = 8192) {
+  const chunks = [];
+  let total = 0;
+  for await (const chunk of req) {
+    total += chunk.length;
+    if (total > maxBytes) throw Object.assign(new Error("Payload too large"), { statusCode: 413 });
+    chunks.push(chunk);
+  }
+  return JSON.parse(Buffer.concat(chunks).toString("utf8") || "{}");
+}
+
 async function handleUpdate(update) {
   if (!update || update.type !== "NewMessage" || !update.new_message) return;
   const message = update.new_message;
@@ -143,6 +219,35 @@ async function handleUpdate(update) {
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, "http://localhost");
+    if (req.method === "OPTIONS" && url.pathname === "/api/chat") {
+      addApiCors(res);
+      res.writeHead(204);
+      return res.end();
+    }
+    if (req.method === "GET" && url.pathname === "/api/chat") {
+      const limit = Math.max(1, Math.min(150, Number(url.searchParams.get("limit") || 100)));
+      const messages = await readChatMessages();
+      return json(res, 200, { ok: true, room: "public", messages: messages.slice(-limit) });
+    }
+    if (req.method === "POST" && url.pathname === "/api/chat") {
+      const ip = String(req.headers["x-forwarded-for"] || req.socket.remoteAddress || "unknown").split(",")[0].trim();
+      if (!chatRateAllowed(ip)) return json(res, 429, { error: "برای ارسال پیام کمی صبر کن." });
+      let body;
+      try { body = await readJsonBody(req, 8192); }
+      catch (error) { return json(res, error.statusCode || 400, { error: error.statusCode === 413 ? "پیام بیش از حد بزرگ است." : "درخواست نامعتبر است." }); }
+      const name = String(body.name || "بازیکن").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, 24) || "بازیکن";
+      const text = String(body.text || "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").trim().slice(0, 300);
+      const clientId = String(body.clientId || "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 64);
+      if (!text) return json(res, 400, { error: "متن پیام خالی است." });
+      try {
+        const message = { id: randomUUID(), name, text, clientId, t: Date.now() };
+        await appendChatMessage(message);
+        return json(res, 201, { ok: true, message });
+      } catch (error) {
+        console.error("Shared chat write failed:", error);
+        return json(res, 503, { error: "ذخیره پیام در مخزن GitHub انجام نشد؛ اتصال سرور را بررسی کن." });
+      }
+    }
     if (req.method === "GET" && url.pathname === "/api/health")
       return json(res, 200, { ok: true, service: "Games Store", storage: "Rubika", catalog: "GitHub" });
 
